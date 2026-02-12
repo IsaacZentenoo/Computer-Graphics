@@ -1,0 +1,40 @@
+\documentclass{article}
+
+\usepackage[english]{babel}
+\usepackage[letterpaper,top=1cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\title{JPEG Compression}
+\author{Isaac Zenteno}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+JPEG is one of the most widely used image compression standards in digital media, especially for photographs and realistic images. It was developed to significantly reduce image file sizes while maintaining acceptable visual quality. Because digital images can require large amounts of storage and bandwidth, efficient compression methods are essential for websites, social media, mobile devices, and multimedia applications.
+
+Unlike lossless formats, JPEG uses lossy compression, meaning that some information is permanently removed during the process. However, this loss is carefully controlled and based on the characteristics of human vision. Since the human eye is less sensitive to small color variations and very fine details, JPEG reduces or eliminates less noticeable information while preserving the most important visual components of the image. This balance between compression efficiency and image quality explains why JPEG remains one of the most popular image formats today.
+
+
+\section{Compression Process}
+
+The process begins by converting the image from RGB to YCbCr, separating brightness (Y) from color information (Cb and Cr). Since the human eye is more sensitive to brightness, JPEG can reduce chrominance data through chroma subsampling without significantly affecting perceived quality.
+
+After conversion, the image is divided into 8×8 pixel blocks that are processed independently. Strong compression may cause visible block boundaries. Before applying the transform, 128 is subtracted from each pixel value, shifting the range to –128–127 and improving mathematical efficiency.
+
+Each block is then transformed using the Discrete Cosine Transform (DCT), which converts spatial pixel values into frequency components. The first coefficient represents average brightness, while the others describe details such as edges and textures. Most visual information is concentrated in low-frequency components.
+
+Quantization is the main lossy stage. Each DCT coefficient is divided by a value from a quantization table and rounded. High-frequency components are reduced more aggressively, often becoming zero. This removes fine details but usually preserves overall image appearance. The quality setting controls the strength of this step.
+
+Finally, the coefficients are reordered in a zigzag pattern and compressed using entropy coding. Differences between DC values are stored, zero sequences are encoded with run-length encoding, and Huffman coding assigns shorter codes to frequent values. This stage is lossless and further reduces file size.
+
+\section{Conclusion}
+
+In conclusion, JPEG compression works by transforming image data into frequency components, reducing less perceptible details, and efficiently encoding the remaining information. The process includes color space conversion, block division, frequency transformation using the Discrete Cosine Transform, quantization, and entropy coding. Among these steps, quantization is the most significant because it determines how much information is permanently removed.
+
+Although JPEG compression involves data loss, it is designed to minimize visible degradation by taking advantage of human visual perception.
+
+\end{document}
